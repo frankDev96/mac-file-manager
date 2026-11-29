@@ -7,23 +7,84 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
+  <header class="toolbar">
     <h1>Mac File Manager</h1>
     <div class="row">
       <input id="folder" type="text" placeholder="/Users/you/Desktop/some-folder">
       <label><input id="recursive" type="checkbox"> Include subfolders</label>
       <button id="load">Load folder</button>
+      <button id="sort" class="ghost">Sort A→Z</button>
+      <button id="history-btn" class="ghost">History</button>
+    </div>
+    <div class="row">
+      <button id="open-folder" class="ghost">Open folder</button>
+      <input id="opened-folder" type="text" readonly placeholder="Opened folder appears here">
+    </div>
+    <div class="row">
+      <button id="prefix" class="action" disabled>Rename selected (NNN_name)</button>
+      <button id="thumbnail" class="action" disabled>Remove thumbnail</button>
+      <button id="lyrics" class="action" disabled>Edit lyrics</button>
+      <span id="selection-count" class="status"></span>
     </div>
     <p id="status" class="status"></p>
+    <div id="progress" class="progress hidden" aria-hidden="true"><div id="progress-fill" class="progress-fill"></div></div>
   </header>
   <main>
     <table>
       <thead>
-        <tr><th>Name</th><th>Extension</th><th>Size</th><th>Modified</th></tr>
+        <tr>
+          <th class="check-col"><input id="select-all" type="checkbox" title="Select all"></th>
+          <th>Name</th><th>Extension</th><th>Size</th><th>Modified</th>
+        </tr>
       </thead>
       <tbody id="files"></tbody>
     </table>
   </main>
+
+  <!-- Confirm preview -->
+  <div id="confirm-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card wide">
+      <h2 id="confirm-title">Confirm</h2>
+      <p id="confirm-summary" class="status"></p>
+      <ul id="confirm-list" class="example-list"></ul>
+      <div class="pager">
+        <button id="confirm-prev" class="ghost">Prev</button>
+        <span id="confirm-page" class="status"></span>
+        <button id="confirm-next" class="ghost">Next</button>
+      </div>
+      <p id="confirm-note" class="status"></p>
+      <div class="modal-actions">
+        <button id="confirm-cancel" class="ghost">Cancel</button>
+        <button id="confirm-ok">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lyrics editor -->
+  <div id="lyrics-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card wide">
+      <h2>Embed lyrics</h2>
+      <p id="lyrics-file" class="status"></p>
+      <textarea id="lyrics-text" placeholder="Paste or type the lyrics here..."></textarea>
+      <div class="modal-actions">
+        <button id="lyrics-cancel" class="ghost">Cancel</button>
+        <button id="lyrics-save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- History -->
+  <div id="history-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card wide">
+      <h2>History</h2>
+      <p class="status">Revert any operation to restore its files.</p>
+      <ul id="history-list" class="history-list"></ul>
+      <div class="modal-actions">
+        <button id="history-close" class="ghost">Close</button>
+      </div>
+    </div>
+  </div>
+
   <script src="app.js"></script>
 </body>
 </html>
